@@ -2,17 +2,29 @@
 <resources>
     <string name="app_name">Paipay DataLogger</string>
     <string name="app_subtitulo">Recinto Paipayales · Santa Lucía</string>
+    <!-- Barra superior: el logotipo ya dice "Paipay", repetirlo sobra. -->
+    <string name="app_titulo_barra">DataLogger | CDIA</string>
 
     <!-- Login -->
     <string name="login_titulo">Bienvenido</string>
-    <string name="login_mensaje">Ingresa una sola vez. La app recordará tu sesión aunque no tengas internet.</string>
+    <string name="login_mensaje">Ingresa tus credenciales</string>
     <string name="login_usuario">Usuario</string>
     <string name="login_clave">Contraseña</string>
     <string name="login_entrar">Entrar</string>
     <string name="login_error_vacio">Escribe tu usuario y tu contraseña</string>
     <string name="login_error_credenciales">Usuario o contraseña incorrectos</string>
+    <string name="login_error_otra_cuenta">Este teléfono conserva borradores o cambios sin resolver de otra cuenta. Inicia sesión con esa cuenta y sincronízalos antes de cambiar de usuario.</string>
+    <string name="login_error_otra_comunidad">No puedes cambiar de comunidad porque este teléfono conserva datos pendientes. Vuelve a la comunidad anterior, sincroniza o resuelve los conflictos y luego intenta nuevamente.</string>
     <string name="login_error_sin_internet">Necesitas internet solo para este primer ingreso</string>
     <string name="login_verificando">Verificando…</string>
+    <string name="login_error_rechazado">El servidor rechazó la conexión. Revisa la configuración de la API Django.</string>
+    <string name="login_error_servidor">No se pudo verificar tus credenciales. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="sesion_sin_iniciar">Sesión no disponible</string>
+
+    <!-- Credenciales al sincronizar -->
+    <string name="sync_credenciales_titulo">Sesión no disponible</string>
+    <string name="sync_credenciales_mensaje">Vuelve a iniciar sesión para conservar la autoría correcta y sincronizar.</string>
+    <string name="historial_refresco_sin_sesion">Necesitas identificarte para traer tus registros del servidor. Se muestra lo guardado en este teléfono.</string>
 
     <!-- Navegación -->
     <string name="nav_registro">Registrar</string>
@@ -24,23 +36,39 @@
     <string name="registro_titulo">¿Qué vas a registrar?</string>
     <string name="tab_biometria">Peces</string>
     <string name="tab_agua">Agua</string>
-    <string name="tab_laboratorio">Laboratorio</string>
 
     <string name="campo_fecha">Fecha</string>
     <string name="campo_piscina">Piscina</string>
     <string name="campo_peso">Peso (g)</string>
     <string name="campo_talla">Talla (cm)</string>
-    <string name="campo_cantidad">N.° de peces muestreados</string>
-    <string name="campo_temperatura">Temperatura (°C)</string>
-    <string name="campo_oxigeno">Oxígeno disuelto (mg/L)</string>
-    <string name="campo_ph">pH</string>
+    <string name="biometria_ayuda">Mide un pez a la vez: escribe su peso y su talla, guarda, y sigue con el siguiente. No necesitas internet.</string>
+    <string name="biometria_muestreo_conteo">Muestreo %1$s · %2$s — %3$d pez medido</string>
+    <string name="biometria_muestreo_conteo_plural">Muestreo %1$s · %2$s — %3$d peces medidos</string>
+    <string name="accion_guardar_pez">Guardar pez y seguir</string>
+    <string name="accion_guardar_cambios">Guardar cambios</string>
+    <string name="biometria_guardado">Pez guardado</string>
+    <string name="edicion_titulo">Corregir registro</string>
+    <string name="edicion_aviso">Al guardar, el registro se vuelve a marcar como pendiente y la próxima sincronización actualizará la fila que ya está en la base principal.</string>
+    <string name="historial_editar">Corregir</string>
+    <string name="historial_refrescando">Consultando la base principal…</string>
+    <string name="historial_refresco_ok">Historial actualizado desde el servidor.</string>
+    <string name="historial_refresco_sin_internet">Sin conexión. Se muestra lo guardado en este teléfono.</string>
+    <string name="historial_refresco_error">No se pudo consultar la base principal. Se muestra lo guardado en este teléfono.</string>
+    <string name="historial_muestreo">Muestreo %1$s</string>
+    <string name="historial_muestreo_conteo">%1$d registro(s)</string>
+    <string name="agua_ayuda">Estos datos alimentan el semáforo de alertas. En pH registra un solo resultado final aunque uses ambas pruebas; copia los otros colores en ppm.</string>
+    <string name="campo_ph">pH final</string>
+    <string name="campo_nitrato">Nitrato (NO₃⁻), ppm</string>
+    <string name="campo_nitrito">Nitrito (NO₂⁻), ppm</string>
+    <string name="campo_amoniaco_total">Amoníaco total (NH₃/NH₄⁺), ppm</string>
+    <string name="campo_poblacion">Población (peces estimados)</string>
+    <string name="campo_poblacion_ayuda">Obligatoria en cada jornada. Se compara con la población teórica sin inferir mortalidad desde la muestra biométrica.</string>
+
+    <!-- Lombricultura -->
+    <string name="tab_lombricultura">Lombricultura</string>
+    <string name="lombricultura_titulo">Sección en construcción</string>
+    <string name="lombricultura_mensaje">Próximamente. Las variables y reglas de lombricultura se definirán antes de implementar esta sección.</string>
     <string name="campo_observacion">Observación (opcional)</string>
-    <string name="campo_tipo_muestra">Tipo de muestra</string>
-    <string name="campo_parametro">Parámetro analizado</string>
-    <string name="campo_valor">Valor</string>
-    <string name="campo_unidad">Unidad</string>
-    <string name="campo_laboratorio">Laboratorio / responsable</string>
-    <string name="campo_codigo_muestra">Código de muestra</string>
 
     <string name="accion_guardar">Guardar registro</string>
     <string name="accion_limpiar">Limpiar</string>
@@ -51,8 +79,19 @@
 
     <!-- Semáforo -->
     <string name="semaforo_titulo">Semáforo de alertas</string>
-    <string name="semaforo_descripcion">Estado de cada piscina según la última medición de temperatura y oxígeno disuelto.</string>
-    <string name="semaforo_sin_datos">Aún no hay mediciones de agua registradas.</string>
+    <string name="semaforo_piscina_titulo">Piscina 1 Paipayales</string>
+    <string name="semaforo_ultima_medicion">Última medición: %1$s</string>
+    <string name="semaforo_sin_medicion">Sin mediciones todavía</string>
+    <string name="semaforo_sin_datos">Sin datos del agua</string>
+    <string name="semaforo_sin_datos_detalle">Registra una medición de agua para saber cómo está la piscina.</string>
+    <string name="semaforo_peces_titulo">Peces</string>
+    <string name="semaforo_peces_sin_datos">Todavía no has medido ningún pez.</string>
+    <string name="semaforo_peces_detalle">%1$d peces medidos, %2$s g de promedio, el %3$s.</string>
+    <string name="semaforo_peces_muestra_corta">Con menos de 10 peces el promedio se mueve mucho. Mide algunos más si puedes.</string>
+    <string name="semaforo_lombricultura_titulo">Lombricultura</string>
+    <string name="semaforo_lombricultura_subtitulo">Lecho de Lombricultura 1</string>
+    <string name="semaforo_lombricultura_estado">En desarrollo</string>
+    <string name="semaforo_lombricultura_detalle">Todavía no se registra nada del lecho, así que no hay alertas que dar. Se activará cuando se defina qué se mide con el equipo de Acuicultura.</string>
     <string name="semaforo_verde_texto">ÓPTIMO</string>
     <string name="semaforo_amarillo_texto">PRECAUCIÓN</string>
     <string name="semaforo_rojo_texto">CRÍTICO</string>
@@ -61,14 +100,30 @@
     <!-- Historial -->
     <string name="historial_titulo">Historial de registros</string>
     <string name="historial_vacio">Todavía no has registrado datos.</string>
+    <string name="historial_vacio_pendientes">No tienes datos pendientes a sincronizar.</string>
+    <string name="historial_vacio_sincronizados">Todavía no has sincronizado ningún dato.</string>
     <string name="filtro_todos">Todos</string>
     <string name="filtro_pendientes">Pendientes</string>
     <string name="filtro_sincronizados">Sincronizados</string>
+
+    <!-- Resolución explícita de conflictos de versión -->
+    <string name="conflicto_titulo">Hay dos versiones de este registro</string>
+    <string name="conflicto_cargando">Preparando comparación…</string>
+    <string name="conflicto_descartar">Descartar mi cambio</string>
+    <string name="conflicto_reaplicar">Reaplicar mi cambio</string>
+    <string name="conflicto_descartar_titulo">Usar la versión del servidor</string>
+    <string name="conflicto_descartar_confirmacion">La copia de este teléfono será reemplazada por la versión actual del servidor. Tu cambio local dejará de estar disponible en la app.</string>
+    <string name="conflicto_reaplicar_titulo">Reintentar sobre la versión actual</string>
+    <string name="conflicto_reaplicar_confirmacion">Tu cambio se pondrá nuevamente en cola, ahora basado en la versión %1$d del servidor. Si alguien vuelve a modificar el registro antes de sincronizar, aparecerá un nuevo conflicto.</string>
+    <string name="conflicto_descartado">Se descartó el cambio local y se conservó la versión del servidor.</string>
+    <string name="conflicto_reaplicado">El cambio local quedó en cola sobre la versión más reciente.</string>
+    <string name="conflicto_remoto_anulado">\n\nEl servidor indica que este registro ya está anulado. Una anulación es histórica y no se sobrescribe; solo puedes descartar el cambio local.</string>
 
     <!-- Sincronización -->
     <string name="sync_titulo">Sincronización</string>
     <string name="sync_boton">Sincronizar</string>
     <string name="sync_dialogo_titulo">Antes de sincronizar</string>
+    <string name="sync_ayuda">Sincronizar envía los datos registrados de tu celular a la base principal. Asegúrate de tener una conexión de red estable antes de sincronizar.</string>
     <string name="sync_dialogo_encabezado">Antes de sincronizar, asegúrate de tener una conexión de Internet estable. Se van a subir los siguientes datos a la Base de Datos principal:</string>
     <string name="sync_dialogo_confirmar">Sí, subir datos</string>
     <string name="sync_dialogo_cancelar">Ahora no</string>
@@ -88,8 +143,64 @@
     <string name="etiqueta_pendiente">Pendiente</string>
     <string name="etiqueta_sincronizado">Sincronizado</string>
 
+    <string name="menu_abrir">Abrir menú</string>
+    <string name="menu_almacenamiento">Almacenamiento</string>
+    <string name="menu_almacenamiento_resumen">%1$d registros · %2$s</string>
+    <string name="menu_manual">Ayuda y manuales</string>
+    <string name="menu_manual_estado">3 guías disponibles</string>
+    <string name="manual_acuicultor">Manual del acuicultor</string>
+    <string name="manual_administrador">Manual del administrador</string>
+    <string name="manual_instalacion">Guía de instalación y acceso</string>
+    <string name="manual_revisar_apk">Revisar última APK en Google Drive</string>
+    <string name="manual_guardado_titulo">Manual guardado</string>
+    <string name="manual_guardado_mensaje">El PDF quedó guardado en la ubicación seleccionada.</string>
+    <string name="manual_guardado_error">No se pudo guardar el manual. Elige otra carpeta e inténtalo nuevamente.</string>
+    <string name="manual_abrir">Abrir PDF</string>
+    <string name="manual_sin_lector">El manual está guardado, pero no se encontró una aplicación para abrir PDF.</string>
+    <string name="manual_drive_error">No se encontró una aplicación para abrir Google Drive o el navegador.</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
-    <string name="cerrar_sesion_pregunta">¿Cerrar sesión? Los datos aún no sincronizados se conservan en el teléfono.</string>
+    <string name="menu_cerrar_sesion_activa">Sesión de %1$s</string>
+    <string name="menu_cerrar_sesion_no_disponible">No hay sesión guardada que cerrar</string>
+
+    <!-- Almacenamiento -->
+    <string name="almacenamiento_titulo">Almacenamiento</string>
+    <string name="almacenamiento_ocupado">Los registros de este teléfono ocupan %1$s.</string>
+    <string name="almacenamiento_detalle">%1$d sincronizados · %2$d pendientes</string>
+    <string name="almacenamiento_liberar">Borrar los %1$d ya sincronizados</string>
+    <string name="almacenamiento_nada_que_borrar">No hay datos sincronizados que borrar.</string>
+    <string name="almacenamiento_aviso">Los pendientes NUNCA se borran: siguen aquí hasta que los subas. Lo que se borra ya está guardado en la base principal y puedes volver a traerlo deslizando en el historial.</string>
+    <string name="almacenamiento_confirmar">¿Borrar %1$d registros sincronizados de este teléfono? Siguen guardados en la base principal.</string>
+    <string name="almacenamiento_borrados">Se liberaron %1$d registros.</string>
+    <string name="cerrar_sesion_pregunta">¿Cerrar sesión? Se eliminarán de este teléfono la sesión y las copias locales ya sincronizadas. Los datos principales seguirán en el servidor.</string>
     <string name="aceptar">Aceptar</string>
     <string name="cancelar">Cancelar</string>
+    <!-- Seguridad de acceso -->
+    <string name="login_error_bloqueado">No fue posible iniciar sesión. Verifica los datos o intenta más tarde.</string>
+    <string name="cambio_clave_titulo">Cambia la contraseña temporal</string>
+    <string name="cambio_clave_mensaje">Elige una contraseña definitiva. Al guardarla se cerrarán todas las sesiones y deberás ingresar nuevamente.</string>
+    <string name="cambio_clave_actual">Contraseña temporal</string>
+    <string name="cambio_clave_nueva">Nueva contraseña</string>
+    <string name="cambio_clave_confirmacion">Confirmar nueva contraseña</string>
+    <string name="cambio_clave_guardar">Guardar</string>
+    <string name="cambio_clave_longitud">Debe tener entre 8 y 32 caracteres.</string>
+    <string name="cambio_clave_no_coincide">Las contraseñas no coinciden.</string>
+    <string name="cambio_clave_exito">Contraseña actualizada. Inicia sesión nuevamente.</string>
+    <string name="seguridad_dispositivo_titulo">Protege este teléfono</string>
+    <string name="seguridad_dispositivo_mensaje">Este teléfono no tiene PIN, patrón, contraseña ni biometría de bloqueo. Tus registros y tu sesión estarán mejor protegidos si activas una opción de seguridad en Android. Puedes continuar usando la app.</string>
+    <string name="sesion_offline_expirada">La sesión sin conexión alcanzó el límite de 30 días. Vuelve a ingresar cuando tengas internet. Los datos pendientes siguen guardados en este teléfono.</string>
+    <string name="nav_ciclos">Ciclos</string>
+    <string name="ciclos_titulo">Ciclos de cosecha</string>
+    <string name="ciclos_descripcion">Inicia la cohorte de una piscina, consulta los recordatorios y ciérrala cuando termine por completo. Funciona sin internet.</string>
+    <string name="ciclo_fecha_inicio">Fecha y hora de inicio</string>
+    <string name="ciclo_poblacion_inicial">Población inicial sembrada</string>
+    <string name="ciclo_duracion">Duración estimada en meses (opcional)</string>
+    <string name="observaciones_opcional">Observaciones (opcional)</string>
+    <string name="ciclo_calcular_prediccion">Calcular estimación</string>
+    <string name="ciclo_iniciar">Confirmar e iniciar ciclo</string>
+    <string name="ciclo_cierre_aviso">Cierra el ciclo solo cuando terminó toda la cohorte. Una venta o traslado parcial se registra como movimiento.</string>
+    <string name="ciclo_fecha_cierre">Fecha y hora de cierre</string>
+    <string name="ciclo_poblacion_final">Población final viva</string>
+    <string name="ciclo_peso_total">Peso total cosechado en kg (opcional)</string>
+    <string name="ciclo_cerrar">Cerrar ciclo</string>
+    <string name="ciclo_resolver_conflicto">Revisar conflicto de sincronización</string>
 </resources>

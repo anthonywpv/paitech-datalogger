@@ -15,12 +15,14 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.Locale;
 
 import ec.edu.espol.paipay.datalogger.R;
+import ec.edu.espol.paipay.datalogger.data.repo.AutenticacionRepositorio;
 import ec.edu.espol.paipay.datalogger.data.repo.SesionManager;
 import ec.edu.espol.paipay.datalogger.databinding.DialogoConfirmarSyncBinding;
 import ec.edu.espol.paipay.datalogger.databinding.FragmentSincronizacionBinding;
 import ec.edu.espol.paipay.datalogger.sync.ResultadoSincronizacion;
 import ec.edu.espol.paipay.datalogger.sync.ResumenPendientes;
 import ec.edu.espol.paipay.datalogger.sync.SincronizacionRepositorio;
+import ec.edu.espol.paipay.datalogger.ui.login.LoginActivity;
 import ec.edu.espol.paipay.datalogger.util.FechaUtil;
 import ec.edu.espol.paipay.datalogger.util.RedUtil;
 
@@ -40,6 +42,7 @@ public class SincronizacionFragment extends Fragment {
     private FragmentSincronizacionBinding vista;
     private SincronizacionRepositorio sincronizacion;
     private SesionManager sesion;
+    private AutenticacionRepositorio autenticacion;
 
     @Nullable
     @Override
@@ -55,8 +58,9 @@ public class SincronizacionFragment extends Fragment {
 
         sincronizacion = new SincronizacionRepositorio(requireContext());
         sesion = SesionManager.obtener(requireContext());
+        autenticacion = new AutenticacionRepositorio(requireContext());
 
-        vista.botonSincronizar.setOnClickListener(v -> pedirConfirmacion());
+        vista.botonSincronizar.setOnClickListener(v -> iniciarSubida());
         refrescar();
     }
 
@@ -106,6 +110,31 @@ public class SincronizacionFragment extends Fragment {
                 conectado ? R.color.semaforo_verde : R.color.semaforo_rojo));
         vista.tarjetaConexion.setCardBackgroundColor(ContextCompat.getColor(requireContext(),
                 conectado ? R.color.semaforo_verde_fondo : R.color.semaforo_rojo_fondo));
+    }
+
+    // ---------------------------------------------------------------
+    //  Credenciales
+    // ---------------------------------------------------------------
+
+    /**
+     * Puerta de entrada de [Sincronizar].
+     *
+     * La app exige una identidad activa desde el inicio. Esta verificación
+     * adicional protege el caso excepcional en que la sesión se haya limpiado.
+     */
+    private void iniciarSubida() {
+        if (sesion.haySesionActiva()) {
+            pedirConfirmacion();
+            return;
+        }
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.sync_credenciales_titulo)
+                .setIcon(R.drawable.ic_candado)
+                .setMessage(R.string.sync_credenciales_mensaje)
+                .setNegativeButton(R.string.cancelar, null)
+                .setPositiveButton(R.string.aceptar, (d, w) -> irAlLogin())
+                .show();
     }
 
     // ---------------------------------------------------------------
@@ -194,7 +223,16 @@ public class SincronizacionFragment extends Fragment {
                 break;
 
             case SESION_EXPIRADA:
-                avisoSimple(R.string.sync_parcial, getString(R.string.sync_sesion_expirada));
+                // El token ya no sirve. Se olvida y se vuelve a pedir en el
+                // sitio, en vez de mandar al productor a buscar el menú.
+                autenticacion.cerrarSesion();
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(R.string.sync_parcial)
+                        .setIcon(R.drawable.ic_candado)
+                        .setMessage(R.string.sync_sesion_expirada)
+                        .setNegativeButton(R.string.cancelar, null)
+                        .setPositiveButton(R.string.aceptar, (d, w) -> irAlLogin())
+                        .show();
                 break;
 
             default:
@@ -219,6 +257,12 @@ public class SincronizacionFragment extends Fragment {
                 .setMessage(mensaje)
                 .setPositiveButton(R.string.aceptar, null)
                 .show();
+    }
+
+    private void irAlLogin() {
+        if (!isAdded()) return;
+        startActivity(LoginActivity.intent(requireContext()));
+        requireActivity().finish();
     }
 
     @Override

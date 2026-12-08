@@ -4,8 +4,8 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.net.NetworkInfo;
-import android.os.Build;
+
+import ec.edu.espol.paipay.datalogger.BuildConfig;
 
 /**
  * Detección de conectividad.
@@ -22,30 +22,39 @@ public final class RedUtil {
                 contexto.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm == null) return false;
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Network red = cm.getActiveNetwork();
-            if (red == null) return false;
-            NetworkCapabilities cap = cm.getNetworkCapabilities(red);
-            if (cap == null) return false;
-            boolean transporte = cap.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
-                    || cap.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
-                    || cap.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET);
-            boolean validada = cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                validada = validada && cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-            }
-            return transporte && validada;
-        } else {
-            NetworkInfo info = cm.getActiveNetworkInfo();
-            return info != null && info.isConnected();
-        }
+        Network red = cm.getActiveNetwork();
+        if (red == null) return false;
+        NetworkCapabilities cap = cm.getNetworkCapabilities(red);
+        if (cap == null) return false;
+        boolean transporte = cap.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                || cap.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+                || cap.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET);
+        boolean declaraInternet = cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        boolean validada = cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        boolean backendLocalDebug = BuildConfig.DEBUG
+                && BuildConfig.API_BASE_URL.startsWith("http://10.0.2.2");
+        return esRedUtilizable(transporte, declaraInternet, validada, backendLocalDebug);
+    }
+
+    /**
+     * Producción exige la validación de Android. El único caso excepcional es
+     * el backend local del AVD en debug: puede alcanzar 10.0.2.2 aunque el AVD
+     * no tenga salida al comprobador público que marca la red como validada.
+     */
+    static boolean esRedUtilizable(
+            boolean transporte,
+            boolean declaraInternet,
+            boolean validada,
+            boolean backendLocalDebug
+    ) {
+        return transporte && declaraInternet && (validada || backendLocalDebug);
     }
 
     /** true si la conexión es por datos móviles (útil para advertir sobre consumo). */
     public static boolean esDatosMoviles(Context contexto) {
         ConnectivityManager cm = (ConnectivityManager)
                 contexto.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false;
+        if (cm == null) return false;
         Network red = cm.getActiveNetwork();
         if (red == null) return false;
         NetworkCapabilities cap = cm.getNetworkCapabilities(red);

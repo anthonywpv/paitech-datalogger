@@ -1,51 +1,33 @@
 package ec.edu.espol.paipay.datalogger.sync;
 
-/**
- * Conteo de registros pendientes por subir.
- *
- * Es exactamente lo que se le muestra al productor en el diálogo de
- * confirmación antes de sincronizar, para que sepa qué está por enviar.
- */
 public class ResumenPendientes {
+    public final int jornadas;
+    public final int movimientos;
+    public final int ciclos;
+    public final int anulaciones;
+    public final int registrosLombricultura;
+    public final int ciclosLombricultura;
 
-    public final int biometrias;
-    public final int aguas;
-    public final int ensayos;
-
-    public ResumenPendientes(int biometrias, int aguas, int ensayos) {
-        this.biometrias = biometrias;
-        this.aguas = aguas;
-        this.ensayos = ensayos;
+    public ResumenPendientes(int jornadas, int movimientos, int ciclos, int anulaciones,
+                             int registrosLombricultura, int ciclosLombricultura) {
+        this.jornadas = jornadas;
+        this.movimientos = movimientos;
+        this.ciclos = ciclos;
+        this.anulaciones = anulaciones;
+        this.registrosLombricultura = registrosLombricultura;
+        this.ciclosLombricultura = ciclosLombricultura;
     }
-
-    public int total() {
-        return biometrias + aguas + ensayos;
-    }
-
-    public boolean hayPendientes() {
-        return total() > 0;
-    }
-
-    /** Detalle en viñetas para el cuerpo del diálogo. */
+    public int total() { return jornadas + movimientos + ciclos + anulaciones
+            + registrosLombricultura + ciclosLombricultura; }
+    public boolean hayPendientes() { return total() > 0; }
     public String detalle() {
-        StringBuilder sb = new StringBuilder();
-        if (biometrias > 0) {
-            sb.append("  •  ").append(biometrias)
-              .append(biometrias == 1 ? " registro de biometría de peces (peso y talla)"
-                                      : " registros de biometría de peces (peso y talla)")
-              .append('\n');
-        }
-        if (aguas > 0) {
-            sb.append("  •  ").append(aguas)
-              .append(aguas == 1 ? " medición de calidad de agua (temperatura, oxígeno, pH)"
-                                 : " mediciones de calidad de agua (temperatura, oxígeno, pH)")
-              .append('\n');
-        }
-        if (ensayos > 0) {
-            sb.append("  •  ").append(ensayos)
-              .append(ensayos == 1 ? " ensayo de laboratorio" : " ensayos de laboratorio")
-              .append('\n');
-        }
-        return sb.toString().trim();
+        StringBuilder texto = new StringBuilder();
+        if (jornadas > 0) texto.append("  •  ").append(jornadas).append(jornadas == 1 ? " jornada nueva o corregida\n" : " jornadas nuevas o corregidas\n");
+        if (movimientos > 0) texto.append("  •  ").append(movimientos).append(movimientos == 1 ? " movimiento poblacional\n" : " movimientos poblacionales\n");
+        if (ciclos > 0) texto.append("  •  ").append(ciclos).append(ciclos == 1 ? " operación de ciclo\n" : " operaciones de ciclo\n");
+        if (anulaciones > 0) texto.append("  •  ").append(anulaciones).append(anulaciones == 1 ? " anulación\n" : " anulaciones\n");
+        if (registrosLombricultura > 0) texto.append("  •  ").append(registrosLombricultura).append(registrosLombricultura == 1 ? " registro de lombricultura\n" : " registros de lombricultura\n");
+        if (ciclosLombricultura > 0) texto.append("  •  ").append(ciclosLombricultura).append(ciclosLombricultura == 1 ? " operación de ciclo de lombricultura\n" : " operaciones de ciclos de lombricultura\n");
+        return texto.toString().trim();
     }
 }
